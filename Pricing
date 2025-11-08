@@ -31,7 +31,14 @@ public class BillCalculation {
             double lineTotal = quantity[i] * price[i];
             System.out.printf("%-15s %-10d %-10.2f %-10.2f\n", itemNames[i], quantity[i], price[i], lineTotal);
         }
+       System.out.print("\nEnter discount percentage: ");
+        double discountPercent = sc.nextDouble();
 
+        double discountAmount = (total * discountPercent) / 100;
+        double finalAmount = total - discountAmount;
+
+        // Bill display
+        
         System.out.println("-------------------------------------------");
         System.out.printf("Total Amount: %.2f OMR\n", total);
         System.out.println("===========================================");
