@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class BillCalculation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== Simple Bill Calculation System ===");
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        String[] itemNames = new String[n];
+        int[] quantity = new int[n];
+        double[] price = new double[n];
+        double total = 0;
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nItem " + (i + 1) + ":");
+            System.out.print("Enter item name: ");
+            itemNames[i] = sc.next();
+            System.out.print("Enter quantity: ");
+            quantity[i] = sc.nextInt();
+            System.out.print("Enter price per unit: ");
+            price[i] = sc.nextDouble();
+
+            total += quantity[i] * price[i];
+        }
+
+        System.out.println("\n===== BILL SUMMARY =====");
+        System.out.printf("%-15s %-10s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
+        for (int i = 0; i < n; i++) {
+            double lineTotal = quantity[i] * price[i];
+            System.out.printf("%-15s %-10d %-10.2f %-10.2f\n", itemNames[i], quantity[i], price[i], lineTotal);
+        }
+
+        System.out.println("-------------------------------------------");
+        System.out.printf("Total Amount: %.2f OMR\n", total);
+        System.out.println("===========================================");
+
+        sc.close();
+    }
+}
